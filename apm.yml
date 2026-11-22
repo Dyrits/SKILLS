@@ -41,6 +41,8 @@ dependencies:
     - git: parent
       path: skills/shaping/research
     - git: parent
+      path: skills/upkeep/accessibility-audit
+    - git: parent
       path: skills/upkeep/codify
     - git: parent
       path: skills/upkeep/debug
@@ -54,6 +56,8 @@ dependencies:
       path: skills/upkeep/monitor-ai-tooling
     - git: parent
       path: skills/upkeep/prune
+    - git: parent
+      path: skills/upkeep/quality-constraints
     - git: parent
       path: skills/upkeep/re-document
     - git: parent
@@ -155,6 +159,9 @@ marketplace:
     - name: research
       source: ./skills/shaping/research
       description: "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repository."
+    - name: accessibility-audit
+      source: ./skills/upkeep/accessibility-audit
+      description: "Audit web interfaces for accessibility barriers and verify fixes."
     - name: codify
       source: ./skills/upkeep/codify
       description: "Define the project's code conventions by drafting candidate rules from how the code is already written and confirming each with the user and its reason, or audit an existing conventions file."
@@ -176,6 +183,9 @@ marketplace:
     - name: prune
       source: ./skills/upkeep/prune
       description: "Find and remove what a project no longer uses: dead code, unused files, exports, dependencies, assets, styles, scripts, and configuration, each removal backed by evidence and passing checks."
+    - name: quality-constraints
+      source: ./skills/upkeep/quality-constraints
+      description: "Record testable quality criteria and audit changes that may weaken them."
     - name: re-document
       source: ./skills/upkeep/re-document
       description: "Check a project's documentation against its code, correct what is stale, and ask the user when unsure; offer to write documentation when the project has none."

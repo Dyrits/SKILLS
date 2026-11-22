@@ -114,10 +114,22 @@
       "source": "./skills/shaping/research"
     },
     {
+      "name": "accessibility-audit",
+      "description": "Audit web interfaces for accessibility barriers and verify fixes.",
+      "version": "0.2.0",
+      "source": "./skills/upkeep/accessibility-audit"
+    },
+    {
       "name": "codify",
       "description": "Define the project's code conventions by drafting candidate rules from how the code is already written and confirming each with the user and its reason, or audit an existing conventions file.",
       "version": "0.2.0",
       "source": "./skills/upkeep/codify"
+    },
+    {
+      "name": "quality-constraints",
+      "description": "Record testable quality criteria and audit changes that may weaken them.",
+      "version": "0.2.0",
+      "source": "./skills/upkeep/quality-constraints"
     },
     {
       "name": "debug",

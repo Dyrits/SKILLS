@@ -163,6 +163,8 @@ The manifest is the source of truth for this list; it holds every skill in the r
 - [monitor-ai-tooling](./skills/upkeep/monitor-ai-tooling/SKILL.md): Report observed tool benefits, estimates, and quality gaps.
 - [debug](./skills/upkeep/debug/SKILL.md): Build a tight reproduction loop, diagnose the cause, and verify the fix.
 - [codify](./skills/upkeep/codify/SKILL.md): Draft the project's code conventions from how its code is written, confirm each rule and its reason, or audit existing conventions.
+- [quality-constraints](./skills/upkeep/quality-constraints/SKILL.md): Record testable quality criteria and audit changes that may weaken them. [Skill guide](./documentation/skills/upkeep/quality-constraints.md).
+- [accessibility-audit](./skills/upkeep/accessibility-audit/SKILL.md): Audit web accessibility with automated and manual evidence. [Skill guide](./documentation/skills/upkeep/accessibility-audit.md).
 - [re-document](./skills/upkeep/re-document/SKILL.md): Check the documentation against the code, correct what is stale, and offer to write documentation when there is none.
 - [prune](./skills/upkeep/prune/SKILL.md): Find and remove unused code, files, dependencies, and assets, each removal backed by evidence and passing checks.
 

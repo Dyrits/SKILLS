@@ -1,5 +1,7 @@
 Derived from upstream `implement`, verified at revision `d81f3a1`.
 
+The version-sensitive documentation check draws on Addy Osmani's MIT-licensed work. [Source-driven development](https://github.com/addyosmani/agent-skills/blob/8c99fa36d90068c82d547f7c12a9d67a3e95f4ee/skills/source-driven-development/SKILL.md).
+
 ## What it does
 
 `implement` builds authorized work and commits it on the current branch. Its input is settled intended behavior, not an invitation to redesign the scope. It accepts shared specifications, a task, or an explicit user-approved living work batch.
@@ -37,6 +39,10 @@ An agent can resolve a bare number against another numbered list in context, suc
 **How does it check browser interaction?**
 
 With whatever the harness offers: a browser tool, or a scripted run with a browser automation library the project already uses. When no way is available, the check is reported as could not run.
+
+**When does it look up framework or API documentation?**
+
+When the implementation depends on uncertain or version-sensitive behavior, it checks the official documentation for the project's version. It cites what it found and records any remaining uncertainty. Settled project behavior can be checked locally.
 
 ## It's working if
 

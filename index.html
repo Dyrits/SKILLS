@@ -300,6 +300,10 @@ const DATA = {
    "description": "Comments from a pull or merge request, issue, document, or pasted notes.",
    "label": "Review feedback"
   },
+  "gate-findings": {
+   "description": "Changes to what checks run, what they reject, and what exceptions permit.",
+   "label": "Quality gate findings"
+  },
   "git-guardrails": {
    "description": "Confirmation prompts before git commands that can lose work.",
    "label": "Git guardrails"
@@ -348,6 +352,10 @@ const DATA = {
    "description": "Approved text posted to a code host, tracker, chat, documentation, or email.",
    "label": "Published message"
   },
+  "quality-criteria": {
+   "description": "Agreed checks and thresholds, observed baselines, and approved exceptions.",
+   "label": "Quality criteria"
+  },
   "readme": {
    "description": "The project's entry document: what it is, how to run it, and where things live.",
    "label": "README",
@@ -356,6 +364,10 @@ const DATA = {
   "ready-brief": {
    "description": "The agent-ready execution contract triage writes for a verified request.",
    "label": "Ready brief"
+  },
+  "rendered-interface": {
+   "description": "Routes and interaction states in the accessibility audit scope.",
+   "label": "Rendered web interface"
   },
   "requirements": {
    "description": "System-wide and capability obligations imposed from outside the code, each with its source.",
@@ -484,6 +496,8 @@ const DATA = {
     "monitor-ai-tooling",
     "debug",
     "codify",
+    "quality-constraints",
+    "accessibility-audit",
     "re-document",
     "prune"
    ],
@@ -539,6 +553,31 @@ const DATA = {
  ],
  "repository": "https://github.com/Dyrits/SKILLS",
  "skills": {
+  "accessibility-audit": {
+   "argumentHint": "",
+   "bucket": "upkeep",
+   "calls": [],
+   "description": "Audit web interfaces for accessibility barriers and verify fixes. Use for accessibility reviews of pages or user journeys that need automated findings triaged and keyboard or screen-reader behavior checked.",
+   "fits": [
+    "This is a standalone upkeep skill. Its report gives verify and review and refactor reproducible accessibility evidence."
+   ],
+   "handovers": [],
+   "inputs": [
+    "requirements",
+    "rendered-interface"
+   ],
+   "next": [],
+   "outputs": [
+    "verification"
+   ],
+   "pageUrl": "https://github.com/Dyrits/SKILLS/blob/main/documentation/skills/upkeep/accessibility-audit.md",
+   "requires": [],
+   "skillUrl": "https://github.com/Dyrits/SKILLS/blob/main/skills/upkeep/accessibility-audit/SKILL.md",
+   "summary": [
+    "accessibility-audit checks rendered web interfaces for barriers, confirms reported violations, and ranks them by their impact on users. It records automated and manual results and rechecks fixes when remediation is in scope."
+   ],
+   "tagline": "Audit web accessibility with automated and manual evidence, and verify fixes when authorized."
+  },
   "address-feedback": {
    "argumentHint": "Feedback source: PR, MR, issue, or ticket reference, a file path, or pasted text",
    "bucket": "workflow",
@@ -1252,6 +1291,34 @@ const DATA = {
     "Nothing is posted without that approval, and any revision brings the changed set back for approval again."
    ],
    "tagline": "Publish established conclusions to any connected service, adapted to its conventions, after approval of exact text and destination."
+  },
+  "quality-constraints": {
+   "argumentHint": "",
+   "bucket": "upkeep",
+   "calls": [],
+   "description": "Record testable quality criteria and audit changes that may weaken them. Use when defining measurable quality gates or checking for skipped tests, disabled checks, suppressions, relaxed thresholds, or unexplained snapshot updates.",
+   "fits": [
+    "This is a standalone upkeep skill. Its criteria and findings can inform specifications and the evidence used in review and refactor."
+   ],
+   "handovers": [],
+   "inputs": [
+    "requirements",
+    "quality-criteria",
+    "code",
+    "verification"
+   ],
+   "next": [],
+   "outputs": [
+    "quality-criteria",
+    "gate-findings"
+   ],
+   "pageUrl": "https://github.com/Dyrits/SKILLS/blob/main/documentation/skills/upkeep/quality-constraints.md",
+   "requires": [],
+   "skillUrl": "https://github.com/Dyrits/SKILLS/blob/main/skills/upkeep/quality-constraints/SKILL.md",
+   "summary": [
+    "quality-constraints records the criteria a project has agreed to enforce and checks whether a patch weakens the checks that protect them. It records observed baselines with their provenance so maintainers can decide whether to adopt them as targets."
+   ],
+   "tagline": "Record testable quality criteria and audit changes that may weaken them."
   },
   "re-document": {
    "argumentHint": "",

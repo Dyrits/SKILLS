@@ -29,6 +29,8 @@ Agree observable acceptance and validation. Separate checks an agent can perform
 
 When building something would settle a question better than discussion (an interaction to try, a feasibility doubt), say so and propose a small experiment, scoped and approved as its own piece of work; keep the question open until its evidence is in. Exploratory success alone does not establish production readiness.
 
+Before finalizing, challenge consequential assumptions behind the proposed behavior when they are uncertain or expensive to reverse. Give one fresh-context reviewer, where available and permitted, the affected requirement, proposed behavior and acceptance, and relevant facts without your case for the proposal. Ask for a concrete counterexample, missed user or consumer, or acceptance check that would give a false pass. Check each challenge against the evidence and record how material challenges affect the draft or its acceptance. Raise any consequential behavior decision with the user. If independent review is unavailable, try a focused counterexample yourself and disclose that limit. Skip this step for routine, settled changes.
+
 ## Synthesize and maintain
 
 Record newly established obligations in the capability's requirements, or the system-wide requirements when they bind more than this capability, following [requirements-format.md](references/requirements-format.md), and point to them from the specification.

@@ -10,6 +10,8 @@ Every skill has an entry in `.claude-plugin/plugin.json`'s `skills` array (the C
 
 The skills page at the root `index.html`, one small graph per skill, is generated: each skill also needs an entry in `scripts/skill-graph/flow.json` (the artifacts it reads and writes, and its usual next skills). Its section, order, and one-liner come from the bucket `README.md`, its text from the documentation page, and its calls and hand-overs from the skill's Skill tool calls and "tell the user to run" lines. Change `flow.json` or `scripts/skill-graph/template.html`, never `index.html`, then run `python3 scripts/build-skill-graph.py`; `check-skills.py` fails on a missing entry or a stale map.
 
+The [quality constraints](./documentation/skills/upkeep/quality-constraints.md) and [accessibility audit](./documentation/skills/upkeep/accessibility-audit.md) pages describe those skills' scopes, evidence, and upstream sources.
+
 Verification proofs (claims, the checks that prove them, and how to rerun them) live in `documentation/verification/`; read one before changing the behavior it proves.
 
 Repository-maintenance guidance lives in `documentation/maintenance/`; `.agents/` holds agent tools, installed skills, and session state.
@@ -31,6 +33,8 @@ To resume selective upstream adoption and its unverified behavior checks, read t
 To resume work on the dig-deeper skill, read the [current handoff](./.agents/handoffs/2026-11-18-0921-dig-deeper-skill.md). Handoffs are shared and committed.
 
 To resume the prune skill, read the [current handoff](./.agents/handoffs/2026-11-19-0719-prune-skill.md). Handoffs are shared and committed.
+
+To resume work on quality constraints and accessibility auditing, read the [current handoff](./.agents/handoffs/2026-11-22-1110-quality-and-accessibility.md). Handoffs are shared and committed.
 
 Install commands are copied verbatim from [standard installation wording](./documentation/maintenance/standard-installation-wording.md). `.claude-plugin/marketplace.json` makes the repository its own single-plugin marketplace (a fallback the installation wording guide explains, not the documented route). Run `claude plugin validate . --strict` after touching either manifest. This repository's decisions live in `documentation/architecture-decision-record/`.
 

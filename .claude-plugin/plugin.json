@@ -60,7 +60,9 @@
     "./skills/workflow/iterate",
     "./skills/workflow/verify",
     "./skills/upkeep/re-document",
-    "./skills/upkeep/prune"
+    "./skills/upkeep/prune",
+    "./skills/upkeep/quality-constraints",
+    "./skills/upkeep/accessibility-audit"
   ],
   "experimental": {
     "evals": "evaluations"
