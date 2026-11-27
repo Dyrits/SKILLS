@@ -14,3 +14,4 @@ The idea-to-ship flow, with shared documents for planned and just-in-time develo
 - [verify](./verify/SKILL.md): Prove the work behaves as intended by any available means, each check shown able to fail, in a reproducible proof.
 - [iterate](./iterate/SKILL.md): Develop the living application just in time, maintaining backlog, working state, and root changelog.
 - [address-feedback](./address-feedback/SKILL.md): Assess review feedback from any source, implement approved changes, and deliver approved replies.
+- [wrap-up](./wrap-up/SKILL.md): Review and refactor, verify, hand off, commit, and push the current work in one pass.

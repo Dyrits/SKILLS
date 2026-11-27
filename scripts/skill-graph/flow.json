@@ -71,6 +71,7 @@
     "review-and-refactor": {"inputs": ["code", "specification", "tasks", "work-in-progress", "conventions"], "outputs": ["review-findings", "code"], "next": ["verify", "test-first"]},
     "address-feedback": {"inputs": ["feedback", "code"], "outputs": ["code", "verification", "published-message"], "next": ["implement"]},
     "iterate": {"inputs": ["idea", "backlog", "work-in-progress", "requirements", "specification"], "outputs": ["code", "backlog", "work-in-progress", "changelog"], "next": ["debug", "test-first"]},
+    "wrap-up": {"inputs": ["code", "specification", "tasks", "work-in-progress", "conventions"], "outputs": ["review-findings", "code", "proof", "handoff", "agent-instructions"], "next": []},
     "verify": {"inputs": ["code", "specification", "tasks", "work-in-progress", "verification"], "outputs": ["proof"], "next": []},
     "work-in-tree": {"inputs": ["branches"], "outputs": ["worktree-branch"], "next": []},
     "sync-tree": {"inputs": ["worktree-branch"], "outputs": ["branches"], "next": []},

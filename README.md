@@ -144,6 +144,7 @@ The manifest is the source of truth for this list; it holds every skill in the r
 - [verify](./skills/workflow/verify/SKILL.md): Prove the work behaves as intended by any available means, each check shown able to fail, in a reproducible proof.
 - [iterate](./skills/workflow/iterate/SKILL.md): Develop the living application just in time, maintaining backlog, working state, and root changelog.
 - [address-feedback](./skills/workflow/address-feedback/SKILL.md): Assess review feedback from any source, implement approved changes, and deliver approved replies.
+- [wrap-up](./skills/workflow/wrap-up/SKILL.md): Review and refactor, verify, hand off, commit, and push the current work in one pass.
 
 ### Shaping
 
