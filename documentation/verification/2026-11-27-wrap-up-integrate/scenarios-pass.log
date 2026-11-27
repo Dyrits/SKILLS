@@ -1,0 +1,4 @@
+S1 PASS: rebase onto a moved remote, then fast-forward push
+S2 PASS: conflict stopped the rebase, resolution continued it, push fast-forwarded
+S2 PASS: the backup ref restores the pre-rebase tip
+S3 PASS: stage ends at once when nothing is behind

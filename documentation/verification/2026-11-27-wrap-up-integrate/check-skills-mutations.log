@@ -1,0 +1,12 @@
+== mutation m1
+ERROR: skills/workflow/wrap-up: dependency paragraph should read: **Calls:** `rebase`.
+ERROR: index.html: stale skill map; run python3 scripts/build-skill-graph.py.
+Checked 47 skills, 47 plugin paths, 47 documentation pages, and 272 Markdown files.
+== mutation m2
+ERROR: references/resolve-conflicts.md: bundled copies differ (skills/version-control/rebase/references/resolve-conflicts.md, skills/version-control/resolve-merge-conflicts/references/resolve-conflicts.md, skills/version-control/sync-tree/references/resolve-conflicts.md; skills/workflow/wrap-up/references/resolve-conflicts.md). Sync them, or rename the variant.
+Checked 47 skills, 47 plugin paths, 47 documentation pages, and 272 Markdown files.
+== mutation m3
+ERROR: index.html: stale skill map; run python3 scripts/build-skill-graph.py.
+Checked 47 skills, 47 plugin paths, 47 documentation pages, and 272 Markdown files.
+== end state
+Checked 47 skills, 47 plugin paths, 47 documentation pages, and 272 Markdown files.

@@ -1839,9 +1839,9 @@ const DATA = {
    "argumentHint": "Optional: the fixed point to review from, and the remote or branch to push to",
    "bucket": "workflow",
    "calls": [],
-   "description": "Finish the current work in one pass: review and refactor it, verify it with a reproducible proof, write a handoff, then commit and push the branch. Use when the user asks to wrap up, finish, or ship the work, or asks for review, verification, a handoff, a commit, and a push together.",
+   "description": "Finish the current work in one pass: review and refactor it, verify it with a reproducible proof, write a handoff, then commit, integrate remote changes, and push the branch. Use when the user asks to wrap up, finish, or ship the work, or asks for review, verification, a handoff, a commit, and a push together.",
    "fits": [
-    "A standalone closing step after implement, iterate, or divide-and-conquer. It does not call those skills or the three it bundles; it connects to the rest of the flow through the proof, the handoff, and the pointers in AGENTS.md."
+    "A standalone closing step after implement, iterate, or divide-and-conquer. It does not call those skills or the five it bundles (review, verification, handoff, rebase, and conflict resolution); it connects to the rest of the flow through the proof, the handoff, and the pointers in AGENTS.md."
    ],
    "handovers": [],
    "inputs": [
@@ -1863,7 +1863,7 @@ const DATA = {
    "requires": [],
    "skillUrl": "https://github.com/Dyrits/SKILLS/blob/main/skills/workflow/wrap-up/SKILL.md",
    "summary": [
-    "wrap-up takes finished work from the working tree to the remote in five stages: review and refactor, verify, commit, hand off, push. It replaces the sentence \"review and refactor, verify, hand off, commit and push\" that you would otherwise type to an agent.",
+    "wrap-up takes finished work from the working tree to the remote in six stages: review and refactor, verify, commit, integrate, hand off, push. It replaces the sentence \"review and refactor, verify, hand off, commit and push\" that you would otherwise type to an agent.",
     "Its defining constraint is that it ships only the work, to only the target. It pins the work's paths before editing, stages files by name so unrelated local edits stay out of the commit, and pushes without force to one branch. A hold (a failed claim, an open requirement finding, a secret in the staged diff, or work it cannot separate from unrelated edits) stops the commit and the push, while the handoff still records what held."
    ],
    "tagline": "Review and refactor, verify, hand off, commit, and push the current work in one pass."

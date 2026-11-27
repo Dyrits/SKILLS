@@ -247,4 +247,4 @@ marketplace:
       description: "Prove that implemented work behaves as intended, by any means available (the running application, tests, browser, API, or command-line checks), and record a reproducible proof in the repository."
     - name: wrap-up
       source: ./skills/workflow/wrap-up
-      description: "Finish the current work in one pass: review and refactor it, verify it with a reproducible proof, write a handoff, then commit and push the branch."
+      description: "Finish the current work in one pass: review and refactor it, verify it with a reproducible proof, write a handoff, then commit, integrate remote changes, and push the branch."

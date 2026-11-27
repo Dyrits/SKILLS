@@ -1,8 +1,8 @@
-Fork-added skill: it has no upstream equivalent. It combines the procedures of `review-and-refactor`, `verify`, and `hand-off` with a commit and push, bundled as local copies so it runs installed alone.
+Fork-added skill: it has no upstream equivalent. It combines the procedures of `review-and-refactor`, `verify`, `hand-off`, `rebase`, and `resolve-merge-conflicts` with a commit and push, bundled as local copies so it runs installed alone.
 
 ## What it does
 
-`wrap-up` takes finished work from the working tree to the remote in five stages: review and refactor, verify, commit, hand off, push. It replaces the sentence "review and refactor, verify, hand off, commit and push" that you would otherwise type to an agent.
+`wrap-up` takes finished work from the working tree to the remote in six stages: review and refactor, verify, commit, integrate, hand off, push. It replaces the sentence "review and refactor, verify, hand off, commit and push" that you would otherwise type to an agent.
 
 Its defining constraint is that it ships only the work, to only the target. It pins the work's paths before editing, stages files by name so unrelated local edits stay out of the commit, and pushes without force to one branch. A **hold** (a failed claim, an open requirement finding, a secret in the staged diff, or work it cannot separate from unrelated edits) stops the commit and the push, while the handoff still records what held.
 
@@ -26,8 +26,9 @@ It takes an optional fixed point to review from, and an optional remote or branc
 | 1. Review and refactor | Refactored code and Standards and Specifications findings, uncommitted |
 | 2. Verify | A proof under the project's verification records, uncommitted |
 | 3. Commit | One commit holding the work and its proof |
-| 4. Hand off | A handoff and its `AGENTS.md` pointer, with a second commit when handoffs are shared |
-| 5. Push | The remote branch at your local `HEAD` |
+| 4. Integrate | The work rebased onto the target's current tip, conflicts resolved, checks rerun; skipped when nothing is behind |
+| 5. Hand off | A handoff and its `AGENTS.md` pointer, with a second commit when handoffs are shared |
+| 6. Push | The remote branch at your local `HEAD` |
 
 Verification runs after the refactors so the proof covers the code that ships. The commit comes before the handoff so the handoff can cite the commit hash as verified.
 
@@ -41,9 +42,13 @@ With shared handoffs, the handoff cites the work's commit hash, so it can only b
 
 It holds the commit and the push, writes the handoff anyway, and asks whether to commit and push regardless.
 
-**Does it force-push or rebase?**
+**What if the remote moved while I worked?**
 
-No. A rejected push stops the run with the divergence shown, and you decide how to integrate.
+Stage 4 fetches the target and, when it holds commits yours lacks, rebases the work's unpublished commits onto it, resolving conflicts by the intent of each side and rerunning the checks. A conflict it cannot settle from commit messages and specifications stops the push and asks you one precise question. The push is then a fast-forward.
+
+**Does it force-push?**
+
+No. It rebases only commits that are not on the remote yet, and it stops to ask when one already is. A second rejected push stops the run with the divergence shown.
 
 **Will it commit my other local changes?**
 
@@ -61,4 +66,4 @@ The bundled `/ship` opens a GitHub pull request, reviews it with `/code-review`,
 
 ## Where it fits
 
-A standalone closing step after [implement](./implement.md), [iterate](./iterate.md), or [divide-and-conquer](./divide-and-conquer.md). It does not call those skills or the three it bundles; it connects to the rest of the flow through the proof, the handoff, and the pointers in `AGENTS.md`.
+A standalone closing step after [implement](./implement.md), [iterate](./iterate.md), or [divide-and-conquer](./divide-and-conquer.md). It does not call those skills or the five it bundles (review, verification, handoff, rebase, and conflict resolution); it connects to the rest of the flow through the proof, the handoff, and the pointers in `AGENTS.md`.
