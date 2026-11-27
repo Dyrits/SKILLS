@@ -36,6 +36,8 @@ To resume the prune skill, read the [current handoff](./.agents/handoffs/2026-11
 
 To resume work on quality constraints and accessibility auditing, read the [current handoff](./.agents/handoffs/2026-11-22-1110-quality-and-accessibility.md). Handoffs are shared and committed.
 
+To resume the wrap-up skill, read the [current handoff](./.agents/handoffs/2026-11-27-0915-wrap-up-skill.md). Handoffs are shared and committed.
+
 Install commands are copied verbatim from [standard installation wording](./documentation/maintenance/standard-installation-wording.md). `.claude-plugin/marketplace.json` makes the repository its own single-plugin marketplace (a fallback the installation wording guide explains, not the documented route). Run `claude plugin validate . --strict` after touching either manifest. This repository's decisions live in `documentation/architecture-decision-record/`.
 
 A skill folder holds `SKILL.md`, `apm.yml`, and `agents/`; its support files follow the [Agent Skills specification](https://agentskills.io/specification) layout: `scripts/` for code the agent runs, `references/` for documents it reads, and `assets/` for templates and payloads copied elsewhere. Support file names are lowercase kebab-case (`references/project-documents.md`, `assets/issue-tracker-github.md`). `scripts/check-skills.py` enforces it.
