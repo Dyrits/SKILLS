@@ -81,6 +81,7 @@
     "improve-environment": {"inputs": ["session"], "outputs": ["environment-changes", "memory"], "next": []},
     "improve-skills": {"inputs": ["session"], "outputs": ["skill-issue"], "next": []},
     "monitor-ai-tooling": {"inputs": ["tooling-config"], "outputs": ["tooling-report"], "next": []},
+    "refactor": {"inputs": ["code", "conventions"], "outputs": ["code"], "next": []},
     "security-audit": {"inputs": ["code"], "outputs": ["security-audit-report"], "next": []},
     "hand-off": {"inputs": ["session"], "outputs": ["handoff", "agent-instructions"], "next": []},
     "illustrate": {"inputs": ["idea"], "outputs": ["visual"], "next": []},

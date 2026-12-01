@@ -150,6 +150,12 @@
       "source": "./skills/upkeep/monitor-ai-tooling"
     },
     {
+      "name": "refactor",
+      "description": "Refactor recently changed code for clarity, consistency, and maintainability while keeping its behavior identical.",
+      "version": "0.2.0",
+      "source": "./skills/upkeep/refactor"
+    },
+    {
       "name": "security-audit",
       "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons.",
       "version": "0.2.0",

@@ -53,6 +53,8 @@ dependencies:
     - git: parent
       path: skills/upkeep/monitor-ai-tooling
     - git: parent
+      path: skills/upkeep/refactor
+    - git: parent
       path: skills/upkeep/security-audit
     - git: parent
       path: skills/upkeep/setup
@@ -171,6 +173,9 @@ marketplace:
     - name: monitor-ai-tooling
       source: ./skills/upkeep/monitor-ai-tooling
       description: "Report AI tooling usage, measured output reduction, quality signals, and gaps from existing local measurements."
+    - name: refactor
+      source: ./skills/upkeep/refactor
+      description: "Refactor recently changed code for clarity, consistency, and maintainability while keeping its behavior identical."
     - name: security-audit
       source: ./skills/upkeep/security-audit
       description: "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons."

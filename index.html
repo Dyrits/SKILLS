@@ -488,6 +488,7 @@ const DATA = {
     "monitor-ai-tooling",
     "debug",
     "codify",
+    "refactor",
     "security-audit"
    ],
    "title": "Upkeep"
@@ -1281,6 +1282,32 @@ const DATA = {
     "Its defining constraint is that nothing is published without your answer. The branch itself moves (no copy on another branch), every rebase has a backup ref, and the push uses an explicit --force-with-lease against the remote tip captured before work began. Plain --force is never used."
    ],
    "tagline": "Rebase local branches with recovery records, checks, and separately approved publication."
+  },
+  "refactor": {
+   "argumentHint": "",
+   "bucket": "upkeep",
+   "calls": [],
+   "description": "Refactor recently changed code for clarity, consistency, and maintainability while keeping its behavior identical. Use when the user asks to refactor, simplify, clean up, or tidy code just written or changed, or when work in progress is functionally done but hard to read.",
+   "fits": [
+    "Standalone upkeep: run it after the code works, before you commit or open a review. review-and-refactor is the reviewed counterpart in the delivery flow, and codify writes the conventions this skill follows."
+   ],
+   "handovers": [],
+   "inputs": [
+    "code",
+    "conventions"
+   ],
+   "next": [],
+   "outputs": [
+    "code"
+   ],
+   "pageUrl": "https://github.com/Dyrits/SKILLS/blob/main/documentation/skills/upkeep/refactor.md",
+   "requires": [],
+   "skillUrl": "https://github.com/Dyrits/SKILLS/blob/main/skills/upkeep/refactor/SKILL.md",
+   "summary": [
+    "refactor rewrites recently changed code so it is easier to read and maintain, and keeps its behavior identical. It looks for the smells in Fowler's catalogue (_Refactoring_, ch. 3) and a few in-function ones (deep nesting, dead code, nested ternaries, comments that restate the code). It runs the project's tests and checks before and after the edits, reads each final hunk to confirm behavior is unchanged, and leaves the edits uncommitted. It reports anything it noticed but did not change because the change would alter behavior.",
+    "By default the scope is the code changed in your working tree. A clean tree makes it ask for a commit or branch range, and a wider scope needs your say-so."
+   ],
+   "tagline": "Refactor recently changed code for clarity and consistency without changing its behavior, using the shared smell baseline."
   },
   "research": {
    "argumentHint": "",
