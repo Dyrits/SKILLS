@@ -3,19 +3,61 @@
   "owner": {
     "name": "Dylan J. Gerrits"
   },
-  "description": "Skills for agentic engineering, maintained as an installable Claude Code plugin.",
+  "description": "Skills for agentic engineering, maintained as one installable Claude Code plugin per skill bucket.",
   "plugins": [
     {
-      "name": "dyrits-skills",
-      "source": "./",
-      "description": "Skills for agentic engineering (refinement, specification and task flows, TDD, code review, domain modelling and more).",
+      "name": "dyrits-productivity",
+      "source": "./plugins/productivity",
+      "description": "Productivity skills for agentic engineering: human-facing workflows you run, not about code.",
       "category": "engineering",
       "keywords": [
         "engineering",
         "skills",
-        "tdd",
-        "code-review-and-refactor",
-        "interview"
+        "productivity"
+      ]
+    },
+    {
+      "name": "dyrits-shaping",
+      "source": "./plugins/shaping",
+      "description": "Shaping skills for agentic engineering: explore an open question and produce an answer that feeds development.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "shaping"
+      ]
+    },
+    {
+      "name": "dyrits-upkeep",
+      "source": "./plugins/upkeep",
+      "description": "Upkeep skills for agentic engineering: set up a repository, then keep the codebase and request list healthy.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "upkeep"
+      ]
+    },
+    {
+      "name": "dyrits-version-control",
+      "source": "./plugins/version-control",
+      "description": "Version control skills for agentic engineering: branches, worktrees, and their history.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "version-control"
+      ]
+    },
+    {
+      "name": "dyrits-workflow",
+      "source": "./plugins/workflow",
+      "description": "Workflow skills for agentic engineering: the idea-to-ship flow, with shared documents for planned and just-in-time development.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "workflow"
       ]
     }
   ]

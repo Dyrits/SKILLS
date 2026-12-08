@@ -6,6 +6,8 @@ PNG, JPEG, GIF, WebP or ICO images, with no file that starts with `#!`, and at m
 plugin. skills/ stays the source: this script copies each shipped skill into plugins/<bucket>/skills/<skill>/, drops
 the files only other harnesses read (apm.yml, agents/), and turns each script into a Markdown file holding it as one
 fenced code block, with a note in SKILL.md telling the agent to write the block out before running or copying it.
+It also lists those plugins in .claude-plugin/marketplace.json, so adding the repository as a marketplace offers only
+plugins that pass validation, never the repository root.
 
 Usage: python3 scripts/build-plugins.py [--check]
   --check  build into a scratch folder, change nothing, and exit 1 if plugins/ is stale or a rule fails.
@@ -131,7 +133,7 @@ def bucket_summary(bucket_dir):
     lines = (bucket_dir / "README.md").read_text(encoding="utf-8").split("\n")
     title = lines[0].lstrip("# ").strip()
     paragraph = next(line.strip() for line in lines[1:] if line.strip() and not line.startswith("-"))
-    return title, paragraph
+    return title, re.split(r"(?<=\.) ", paragraph)[0]
 
 
 def build_readme(bucket_dir, skills):
@@ -173,6 +175,24 @@ def build(output):
         (root / ".claude-plugin" / "plugin.json").write_text(json.dumps(plugin, indent=2) + "\n", encoding="utf-8")
         (root / "README.md").write_text(build_readme(bucket_dir, set(names)), encoding="utf-8")
         shutil.copyfile(REPOSITORY / "LICENSE", root / "LICENSE")
+
+
+def marketplace_text(output):
+    """.claude-plugin/marketplace.json, listing one entry per generated plugin."""
+    path = REPOSITORY / ".claude-plugin" / "marketplace.json"
+    marketplace = json.loads(path.read_text(encoding="utf-8"))
+    entries = []
+    for root in sorted(p for p in output.iterdir() if p.is_dir()):
+        plugin = json.loads((root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        entries.append({
+            "name": plugin["name"],
+            "source": f"./plugins/{root.name}",
+            "description": plugin["description"],
+            "category": "engineering",
+            "keywords": plugin["keywords"],
+        })
+    marketplace["plugins"] = entries
+    return json.dumps(marketplace, indent=2) + "\n"
 
 
 def violations(output):
@@ -223,8 +243,12 @@ def main():
             problems = violations(built)
             if not OUTPUT.exists() or not same_tree(built, OUTPUT):
                 problems.append("plugins/ is stale: run python3 scripts/build-plugins.py")
+            marketplace = REPOSITORY / ".claude-plugin" / "marketplace.json"
+            if marketplace.read_text(encoding="utf-8") != marketplace_text(built):
+                problems.append(".claude-plugin/marketplace.json is stale: run python3 scripts/build-plugins.py")
     else:
         build(OUTPUT)
+        (REPOSITORY / ".claude-plugin" / "marketplace.json").write_text(marketplace_text(OUTPUT), encoding="utf-8")
         problems = violations(OUTPUT)
     for problem in problems:
         print(f"ERROR: {problem}", file=sys.stderr)
