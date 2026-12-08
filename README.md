@@ -126,6 +126,8 @@ The delegation and model routing rule, to copy into your global steering file, i
 
 Proofs that changes to this repository work, with the commands to rerun them, are in [documentation/verification](./documentation/verification/).
 
+For the Claude plugin directory, [plugins/](./plugins/) holds one plugin per bucket (`dyrits-workflow`, `dyrits-shaping`, `dyrits-upkeep`, `dyrits-version-control`, `dyrits-productivity`), generated from `skills/` by `scripts/build-plugins.py` with only the file types the directory accepts. Each skill script ships there as a Markdown file the agent writes out before running it.
+
 ## Plugin skills
 
 The manifest is the source of truth for this list; it holds every skill in the repository. Every skill can be run by you or reached by an agent, and a skill can call any other skill.

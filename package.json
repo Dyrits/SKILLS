@@ -17,7 +17,9 @@
     "test-scriptbook-helpers": "python3 scripts/test-scriptbook-helpers.py",
     "test-guard-git": "python3 -I scripts/test-guard-git.py",
     "test-detect-harnesses": "python3 -I scripts/test-detect-harnesses.py",
-    "test-inspect-project": "python3 -I scripts/test-inspect-project.py"
+    "test-inspect-project": "python3 -I scripts/test-inspect-project.py",
+    "build-plugins": "python3 -I scripts/build-plugins.py",
+    "check-plugins": "python3 -I scripts/build-plugins.py --check"
   },
   "devDependencies": {},
   "packageManager": "npm@10.9.4"
