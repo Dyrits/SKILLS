@@ -1,0 +1,15 @@
+{
+  "name": "dyrits-version-control",
+  "version": "0.2.0",
+  "description": "Version control skills for agentic engineering: branches, worktrees, and their history.",
+  "author": {
+    "name": "Dylan J. Gerrits"
+  },
+  "repository": "https://github.com/Dyrits/SKILLS",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "version-control"
+  ]
+}

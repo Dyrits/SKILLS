@@ -1,0 +1,15 @@
+{
+  "name": "dyrits-workflow",
+  "version": "0.2.0",
+  "description": "Workflow skills for agentic engineering: the idea-to-ship flow, with shared documents for planned and just-in-time development.",
+  "author": {
+    "name": "Dylan J. Gerrits"
+  },
+  "repository": "https://github.com/Dyrits/SKILLS",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "workflow"
+  ]
+}

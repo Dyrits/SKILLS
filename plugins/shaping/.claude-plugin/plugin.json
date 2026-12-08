@@ -1,0 +1,15 @@
+{
+  "name": "dyrits-shaping",
+  "version": "0.2.0",
+  "description": "Shaping skills for agentic engineering: explore an open question and produce an answer that feeds development.",
+  "author": {
+    "name": "Dylan J. Gerrits"
+  },
+  "repository": "https://github.com/Dyrits/SKILLS",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "shaping"
+  ]
+}

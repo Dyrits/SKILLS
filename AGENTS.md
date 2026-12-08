@@ -40,6 +40,8 @@ To resume the wrap-up skill, read the [current handoff](./.agents/handoffs/2026-
 
 Install commands are copied verbatim from [standard installation wording](./documentation/maintenance/standard-installation-wording.md). `.claude-plugin/marketplace.json` makes the repository its own single-plugin marketplace (a fallback the installation wording guide explains, not the documented route). Run `claude plugin validate . --strict` after touching either manifest. This repository's decisions live in `documentation/architecture-decision-record/`.
 
+`plugins/<bucket>/` holds one generated plugin per bucket for the Claude plugin directory, which accepts only Markdown, text, JSON, YAML, and images (no scripts, no package files), at most 500 KiB of text per plugin. Never edit `plugins/`: change `skills/`, then run `python3 scripts/build-plugins.py`; `--check` fails on a stale copy or a broken rule. Submit each `plugins/<bucket>` folder, not the repository root.
+
 A skill folder holds `SKILL.md`, `apm.yml`, and `agents/`; its support files follow the [Agent Skills specification](https://agentskills.io/specification) layout: `scripts/` for code the agent runs, `references/` for documents it reads, and `assets/` for templates and payloads copied elsewhere. Support file names are lowercase kebab-case (`references/project-documents.md`, `assets/issue-tracker-github.md`). `scripts/check-skills.py` enforces it.
 
 Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.

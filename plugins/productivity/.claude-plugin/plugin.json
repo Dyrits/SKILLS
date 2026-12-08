@@ -1,0 +1,15 @@
+{
+  "name": "dyrits-productivity",
+  "version": "0.2.0",
+  "description": "Productivity skills for agentic engineering: human-facing workflows you run, not about code. Skills sit flat in this folder; the groupings below are reading order, not directories.",
+  "author": {
+    "name": "Dylan J. Gerrits"
+  },
+  "repository": "https://github.com/Dyrits/SKILLS",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "productivity"
+  ]
+}

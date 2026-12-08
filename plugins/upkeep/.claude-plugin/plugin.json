@@ -1,0 +1,15 @@
+{
+  "name": "dyrits-upkeep",
+  "version": "0.2.0",
+  "description": "Upkeep skills for agentic engineering: set up a repository, then keep the codebase and request list healthy.",
+  "author": {
+    "name": "Dylan J. Gerrits"
+  },
+  "repository": "https://github.com/Dyrits/SKILLS",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "upkeep"
+  ]
+}
