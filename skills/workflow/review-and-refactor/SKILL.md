@@ -80,6 +80,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Review both axes
 
+Under consent to a Standards-only review, the Standards axis is the only enabled axis: wherever this step and step 6 say both axes or each axis, apply the Standards axis alone, and leave out the Specifications brief, its pass, and its verification.
 Dispatch one reviewer subagent with a fresh context containing the working directory, captured starting patch and scope, resolved references, commit list, and both axis briefs below.
 Wait for its report before editing, and retain its agent identifier for verification.
 Without a way to dispatch subagents, run the two axes yourself as separate passes, Standards first, each from the captured artifacts alone, and write each pass's findings down before starting the next.
@@ -93,7 +94,6 @@ Ask for every documented violation, citing its source file and rule, and each pl
 Distinguish documented violations from judgement calls, honor repository overrides, and skip rules already enforced by tooling.
 For a smell, explain the concrete benefit of the proposed refactor rather than treating its label as sufficient evidence.
 
-With consent to a Standards-only review, leave this brief out and tell the reviewer to perform the Standards axis alone, in review and in verification.
 The **Specifications** brief includes frozen contents or revisions of the originating agreement, applicable requirements, and verification evidence.
 Ask for missing or partial requirements, behavior beyond the agreed scope, and requirements implemented incorrectly.
 Quote the originating agreement for each finding, and identify which existing tests or acceptance evidence establish the required behavior. Appearance and interaction acceptance may need human judgment; do not claim success from automated checks alone.

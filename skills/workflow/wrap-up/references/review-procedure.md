@@ -63,13 +63,15 @@ Each smell reads *what it is* → *how to fix*:
 
 ## 4. Review both axes
 
+Under consent to a Standards-only review, the Standards axis is the only enabled axis: wherever this step and step 6 say both axes or each axis, apply the Standards axis alone, and leave out the Specifications brief, its pass, and its verification.
+
 Dispatch one reviewer subagent with a fresh context. It gets the working directory, the captured starting patch and scope, the resolved references, the commit list, and both axis briefs below. Wait for its report before editing, and keep its agent identifier for step 6. Without a way to dispatch subagents, run the two axes yourself as separate passes, Standards first, each from the captured artifacts alone, and write each pass's findings down before starting the next.
 
 Findings on both axes require stable finding identifiers, file and hunk references, supporting evidence, a concrete proposed change, and the expected effect on behavior. Tell the reviewer: "Perform both axes directly, without editing files or spawning further agents." Keep the report to findings and evidence, one section per axis, with no preamble and no dropped findings.
 
 The **Standards** brief includes the standards-source paths and the full smell baseline. Ask for every documented violation, citing its source file and rule, and each plausible baseline smell, naming it and quoting the hunk. Separate documented violations from judgement calls, honor repository overrides, and skip rules tooling already enforces. For a smell, explain the concrete benefit of the refactor; the label alone is not evidence.
 
-With consent to a Standards-only review, leave this brief out and tell the reviewer to perform the Standards axis alone, in review and in verification. The **Specifications** brief includes the frozen agreement, applicable requirements, and verification evidence. Ask for missing or partial requirements, behavior beyond the agreed scope, and requirements implemented incorrectly. Each finding quotes the agreement and names the tests or acceptance evidence that establish the behavior. Appearance and interaction acceptance need human judgment; automated checks alone do not establish them.
+The **Specifications** brief includes the frozen agreement, applicable requirements, and verification evidence. Ask for missing or partial requirements, behavior beyond the agreed scope, and requirements implemented incorrectly. Each finding quotes the agreement and names the tests or acceptance evidence that establish the behavior. Appearance and interaction acceptance need human judgment; automated checks alone do not establish them.
 
 ## 5. Apply supported refactors
 
