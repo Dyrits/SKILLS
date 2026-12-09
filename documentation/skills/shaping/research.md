@@ -64,8 +64,8 @@ No. Graphify's charting session starts a subagent for each research task, follow
 
 ## It's working if
 
-- Your own session keeps going. If you are sitting watching it read, the delegation didn't happen.
-- Exactly one new background task appears. A second one with a near-identical name is the nesting bug.
+- When you asked for background research or had other work going, your own session keeps going and exactly one new background task appears. Watching it read means the delegation didn't happen; a second task with a near-identical name is the nesting bug.
+- With no request and nothing else to do, the agent researches in the main session and no background task appears.
 - One new Markdown file shows up, in the folder the repository already uses for notes, and the agent tells you the path.
 - Claims carry citations to official documentation, specifications, or actual source files.
 - Findings identify the relevant version and separate sourced facts from unresolved uncertainty.
