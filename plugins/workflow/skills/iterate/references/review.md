@@ -77,6 +77,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 Dispatch one reviewer subagent with a fresh context containing the working directory, captured starting patch and scope, resolved references, commit list, and both axis briefs below.
 Wait for its report before editing, and retain its agent identifier for verification.
+Without a way to dispatch subagents, run the two axes yourself as separate passes, Standards first, each from the captured artifacts alone, and write each pass's findings down before starting the next.
 
 Findings on both axes require stable finding identifiers, file and hunk references, supporting evidence, a concrete proposed change, and the expected effect on behavior.
 Tell the reviewer: "Perform both axes directly, without editing files, running this review procedure, or spawning further agents."
@@ -87,6 +88,7 @@ Ask for every documented violation, citing its source file and rule, and each pl
 Distinguish documented violations from judgement calls, honor repository overrides, and skip rules already enforced by tooling.
 For a smell, explain the concrete benefit of the proposed refactor rather than treating its label as sufficient evidence.
 
+With consent to a Standards-only review, leave this brief out and tell the reviewer to perform the Standards axis alone, in review and in verification.
 The **Specifications** brief includes frozen contents or revisions of the originating agreement, applicable requirements, and verification evidence.
 Ask for missing or partial requirements, behavior beyond the agreed scope, and requirements implemented incorrectly.
 Quote the originating agreement for each finding, and identify which existing tests or acceptance evidence establish the required behavior. Appearance and interaction acceptance may need human judgment; do not claim success from automated checks alone.
@@ -113,6 +115,7 @@ Leave the refactors uncommitted for the caller or user to commit with the implem
 Capture the patch from the starting state to the final state, including changes to new files, and the complete final diff against the pinned merge-base.
 Send these artifacts, finding dispositions, and check results back to the original reviewer.
 Reuse its context rather than dispatching a new full review.
+Without a reviewer subagent, run the same check on each axis yourself from these artifacts.
 
 The reviewer checks the accepted changes on each axis and marks its original findings resolved or open with evidence.
 On the Standards axis it verifies the applied refactors; on the Specifications axis it checks that required behavior and interfaces remain intact.

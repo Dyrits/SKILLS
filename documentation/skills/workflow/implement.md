@@ -30,7 +30,7 @@ Only for the behavior those tests establish. Appearance and interaction may need
 
 **Where do the test seams come from?**
 
-From the capability's blueprint when your `AGENTS.md` names one: its seams and acceptance table are the agreed design. Without one, the agent states the seams it assumed before the first test, records them in its report, and proceeds; you can redirect them at any point.
+From the capability's blueprint when your `AGENTS.md` names one: its seams and acceptance table are the agreed design. Without one, the agent states the seams it assumed before the first test, records them in its report, and proceeds; you can redirect them at any point. When the shape of the interface itself is in question, the agent settles it with you before writing tests, or reports it as a blocker when no one can answer.
 
 **I passed `#2` and it started on the wrong task.**
 

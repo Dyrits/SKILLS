@@ -69,7 +69,7 @@ Findings on both axes require stable finding identifiers, file and hunk referenc
 
 The **Standards** brief includes the standards-source paths and the full smell baseline. Ask for every documented violation, citing its source file and rule, and each plausible baseline smell, naming it and quoting the hunk. Separate documented violations from judgement calls, honor repository overrides, and skip rules tooling already enforces. For a smell, explain the concrete benefit of the refactor; the label alone is not evidence.
 
-The **Specifications** brief includes the frozen agreement, applicable requirements, and verification evidence. Ask for missing or partial requirements, behavior beyond the agreed scope, and requirements implemented incorrectly. Each finding quotes the agreement and names the tests or acceptance evidence that establish the behavior. Appearance and interaction acceptance need human judgment; automated checks alone do not establish them.
+With consent to a Standards-only review, leave this brief out and tell the reviewer to perform the Standards axis alone, in review and in verification. The **Specifications** brief includes the frozen agreement, applicable requirements, and verification evidence. Ask for missing or partial requirements, behavior beyond the agreed scope, and requirements implemented incorrectly. Each finding quotes the agreement and names the tests or acceptance evidence that establish the behavior. Appearance and interaction acceptance need human judgment; automated checks alone do not establish them.
 
 ## 5. Apply supported refactors
 
@@ -83,7 +83,7 @@ Done when every finding has a disposition and every accepted refactor is applied
 
 ## 6. Verify with the same reviewer
 
-Capture the patch from the starting state to the final state, including new files, and the complete final diff against the merge-base. Send these with the finding dispositions and check results back to the original reviewer, reusing its context instead of dispatching a new review. The reviewer marks its findings resolved or open with evidence and inspects for regressions the refactor introduced. On the Standards axis it checks the applied refactors; on the Specifications axis it checks that required behavior and interfaces remain intact.
+Capture the patch from the starting state to the final state, including new files, and the complete final diff against the merge-base. Send these with the finding dispositions and check results back to the original reviewer, reusing its context instead of dispatching a new review (without a reviewer subagent, run the same check on each axis yourself from these artifacts). The reviewer marks its findings resolved or open with evidence and inspects for regressions the refactor introduced. On the Standards axis it checks the applied refactors; on the Specifications axis it checks that required behavior and interfaces remain intact.
 
 Run the checks the repository requires for the change. After a formatting or lint auto-fix, rerun only lint or typechecking unless a behavioral change needs tests. A concrete regression gets corrected and the affected change rechecked. Stop when the accepted refactors are verified or a specific blocker remains; further subjective smell suggestions go in the report and start no new review loop.
 
