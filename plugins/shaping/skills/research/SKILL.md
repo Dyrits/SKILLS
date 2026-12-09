@@ -5,7 +5,7 @@ metadata:
   forks: "mattpocock/skills/skills/engineering/research"
 ---
 
-When the user asks for background research, or there is other work to continue while the research reads, run it in a **background agent**. When there is none, or you are already a subagent, do the research yourself with the same job.
+When the user asks for background research, or there is other work to continue while the research reads, run it in a **background agent**. When neither applies, or you are already a subagent, do the research yourself with the same job.
 
 Its job:
 
