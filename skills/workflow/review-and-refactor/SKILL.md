@@ -83,7 +83,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 Under consent to a Standards-only review, the Standards axis is the only enabled axis: wherever this step and step 6 say both axes or each axis, apply the Standards axis alone, and leave out the Specifications brief, its pass, and its verification.
 Dispatch one reviewer subagent with a fresh context containing the working directory, captured starting patch and scope, resolved references, commit list, and both axis briefs below.
 Wait for its report before editing, and retain its agent identifier for verification.
-Without a way to dispatch subagents, run the two axes yourself as separate passes, Standards first, each from the captured artifacts alone, and write each pass's findings down before starting the next.
+Without a way to dispatch subagents, run the two axes yourself as separate passes, Standards first, each from the captured artifacts alone, except that the Standards pass also reads the standards sources named in step 3, and write each pass's findings down before starting the next.
 
 Findings on both axes require stable finding identifiers, file and hunk references, supporting evidence, a concrete proposed change, and the expected effect on behavior.
 Tell the reviewer: "Perform both axes directly, without editing files, invoking this skill, or spawning further agents."
