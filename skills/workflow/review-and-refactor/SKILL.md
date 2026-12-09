@@ -1,6 +1,6 @@
 ---
 name: review-and-refactor
-description: "Review and refactor changes since a fixed point against repository standards and the originating behavior agreement. Runs independent Standards and Specifications reviews, applies supported refactors, and reuses the reviewers to verify them. Use for the refactor phase after red/green implementation, or when the user asks to review a branch, pull request, or work in progress against its behavior agreement and refactor it."
+description: "Review and refactor changes since a fixed point against repository standards and the originating behavior agreement. Runs one fresh-context review on two axes, Standards and Specifications, applies supported refactors, and reuses the reviewer to verify them. Use for the refactor phase after red/green implementation, or when the user asks to review a branch, pull request, or work in progress against its behavior agreement and refactor it."
 metadata:
   forks: "mattpocock/skills/skills/engineering/code-review"
 ---
@@ -10,13 +10,13 @@ metadata:
 This is the **refactor** phase of red-green-refactor.
 Implementation establishes the required behavior with passing tests; this skill then checks standards and compliance with specifications and applies supported refactors while preserving behavior.
 
-Two independent axes inspect the same starting diff:
+One fresh-context reviewer inspects the starting diff on two axes:
 
 - **Standards**: does the code conform to the repository's documented coding standards, and which baseline smells justify a refactor?
 - **Specifications**: does the code faithfully implement the originating behavior agreement, and does the refactor preserve its requirements?
 
-Reviewers gather evidence and propose concrete changes.
-The coordinating agent checks their evidence and performs the edits, then asks the same reviewers to verify the result using their existing context.
+The reviewer gathers evidence and proposes concrete changes.
+The coordinating agent checks its evidence and performs the edits, then asks the same reviewer to verify the result using its existing context.
 A request for a report alone ends after review, with findings and no edits.
 
 ## Process
@@ -37,7 +37,7 @@ Capture the starting diff against that merge-base before any refactor:
 Read `git status --short` to distinguish the requested work from unrelated local edits, and preserve unrelated edits throughout the run.
 If file ownership is unclear, resolve that scope with the user before editing those files.
 Restrict every captured diff to the agreed work scope.
-Save the starting patch, starting contents of reviewed files, commit list (`git log <fixed-point>..<starting-HEAD> --oneline`), and review scope outside the repository for both reviewers.
+Save the starting patch, starting contents of reviewed files, commit list (`git log <fixed-point>..<starting-HEAD> --oneline`), and review scope outside the repository for the reviewer.
 A bad reference or an empty complete diff ends the run before dispatch.
 
 ### 2. Identify the originating behavior agreement
@@ -47,9 +47,9 @@ Recover the authorized behavior from the caller or user, tasks, specifications a
 
 When `AGENTS.md` points to a task tracker configuration, fetch relevant task references through its workflow.
 
-Freeze copies or revisions of the originating agreement and the verification evidence alongside the starting diff for both reviewers. Distinguish agreed behavior from unresolved proposals in a capability's draft and unapproved backlog candidates. Do not infer the agreement solely from the implementation under review.
+Freeze copies or revisions of the originating agreement and the verification evidence alongside the starting diff for the reviewer. Distinguish agreed behavior from unresolved proposals in a capability's draft and unapproved backlog candidates. Do not infer the agreement solely from the implementation under review.
 
-If no behavior agreement is recoverable, ask the user to supply it or explicitly consent to Standards alone. Only after that consent skip the Specifications reviewer and report "no specifications available".
+If no behavior agreement is recoverable, ask the user to supply it or explicitly consent to Standards alone. Only after that consent skip the Specifications axis and report "no specifications available".
 
 ### 3. Identify the standards sources
 
@@ -78,14 +78,14 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Review in parallel
+### 4. Review both axes
 
-Dispatch separate Standards and Specifications subagents with fresh contexts containing the working directory, captured starting patch and scope, resolved references, and commit list.
-Wait for both reports before editing, and retain their agent identifiers for verification.
+Dispatch one reviewer subagent with a fresh context containing the working directory, captured starting patch and scope, resolved references, commit list, and both axis briefs below.
+Wait for its report before editing, and retain its agent identifier for verification.
 
-Both briefs require stable finding identifiers, file and hunk references, supporting evidence, a concrete proposed change, and the expected effect on behavior.
-Tell each reviewer: "Perform your assigned axis directly, without editing files, invoking this skill, or spawning further agents."
-Keep each report to the findings and their evidence, without preamble or restated context; never drop a finding to save space.
+Findings on both axes require stable finding identifiers, file and hunk references, supporting evidence, a concrete proposed change, and the expected effect on behavior.
+Tell the reviewer: "Perform both axes directly, without editing files, invoking this skill, or spawning further agents."
+Keep the report to the findings and their evidence, one section per axis, without preamble or restated context; never drop a finding to save space.
 
 The **Standards** brief includes the standards-source paths and the smell baseline from step 3 in full.
 Ask for every documented violation, citing its source file and rule, and each plausible baseline smell, naming it and quoting the relevant hunk.
@@ -113,15 +113,15 @@ Ask for a decision only when a finding needs a new business rule or interface ag
 Complete this step when every finding has a disposition and every accepted refactor has been applied or has a concrete reason it remains open.
 Leave the refactors uncommitted for the caller or user to commit with the implementation.
 
-### 6. Verify with the same reviewers
+### 6. Verify with the same reviewer
 
 Capture the patch from the starting state to the final state, including changes to new files, and the complete final diff against the pinned merge-base.
-Send these artifacts, finding dispositions, and check results back to the original reviewers.
-Reuse their contexts rather than dispatching a new full review.
+Send these artifacts, finding dispositions, and check results back to the original reviewer.
+Reuse its context rather than dispatching a new full review.
 
-Each reviewer checks the accepted changes on its own axis and marks its original findings resolved or open with evidence.
-The Standards reviewer verifies the applied refactors; the Specifications reviewer checks that required behavior and interfaces remain intact.
-Both also inspect for regressions introduced by the refactor.
+The reviewer checks the accepted changes on each axis and marks its original findings resolved or open with evidence.
+On the Standards axis it verifies the applied refactors; on the Specifications axis it checks that required behavior and interfaces remain intact.
+It also inspects for regressions introduced by the refactor.
 
 Run the checks required by the repository and relevant to the changes.
 After formatting or lint auto-fixes, rerun only lint or typechecking unless a new behavioral change requires tests.
@@ -152,5 +152,5 @@ The publication preserves finding dispositions and verification limits, checks w
 ## Why two axes
 
 A change can follow every standard while implementing the wrong requirement, or satisfy the requirement while breaking repository conventions.
-Independent review and separate reporting make both visible.
+Reviewing each axis on its own terms and reporting them separately make both visible.
 The refactor phase improves the implementation's structure; gaps in required behavior send the work back to red/green.

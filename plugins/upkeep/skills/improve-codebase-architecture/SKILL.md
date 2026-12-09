@@ -26,7 +26,7 @@ This command is _informed_ by the project's domain model and built on a shared d
 Read the project's glossary, the decision records in the area you're touching, and the conventions file first, when `AGENTS.md` points to them; mention a likely one it does not name in the report instead of using it.
 When it is missing, scan without project conventions and say so in the report.
 
-Then spawn a sub-agent to walk the codebase. Don't follow rigid heuristics; explore organically and note where you experience friction:
+Then walk the codebase, in a sub-agent when the area is large enough that the reading would crowd this context. Don't follow rigid heuristics; explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**, with an interface nearly as complex as the implementation?

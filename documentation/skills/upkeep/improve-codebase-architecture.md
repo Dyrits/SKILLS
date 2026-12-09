@@ -83,7 +83,7 @@ Rarely, and you should know that going in. The skill is built to output findings
 
 **Does it work in Codex or another harness?**
 
-Yes. The exploration step says to spawn a sub-agent to walk the codebase and names no harness tool. A harness without sub-agents can run the scan in the main session; it is just less isolated.
+Yes. The exploration step walks the codebase in a sub-agent only when the area is large, and names no harness tool. A harness without sub-agents runs the scan in the main session; it is just less isolated.
 
 **How do I actually implement deep modules in TypeScript?**
 

@@ -63,7 +63,7 @@ Load the whole map at low resolution once per session. Open tasks are found by f
 
 ## Decision tasks
 
-Each child holds a question sized for one 100K-token agent session:
+Each child holds a question sized for one agent session:
 
 ```markdown
 ## Question

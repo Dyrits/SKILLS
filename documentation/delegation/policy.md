@@ -1,6 +1,6 @@
 ## Delegation and model routing
 
-At the **top** of a fresh unit of engineering work, before reasoning about how to do it, decide how it gets done: here, by one subagent, split across independent subtasks, or here with a second agent reviewing the result. Reason first and the decision bends toward whatever you already started planning.
+Delegate when it pays off, and otherwise do the work here. The options are: here, by one subagent, split across independent subtasks, or here with a second agent reviewing the result.
 
 Keep it here when the turn builds on this window's context, when you are already inside a subagent, when the user named an agent or a skill, or when the turn is a question or a one-liner. A subagent inherits none of this conversation, only the briefing you write it, so a turn resting on a long window costs more to hand over than to finish here.
 

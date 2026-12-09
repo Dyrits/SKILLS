@@ -30,7 +30,7 @@ Only for the behavior those tests establish. Appearance and interaction may need
 
 **Where do the test seams come from?**
 
-From the capability's blueprint when your `AGENTS.md` names one: its seams and acceptance table are the agreed design. Without one, the agent confirms the seams with you first, or, in a subagent with no one to ask, records the seams it assumed in its report.
+From the capability's blueprint when your `AGENTS.md` names one: its seams and acceptance table are the agreed design. Without one, the agent states the seams it assumed before the first test, records them in its report, and proceeds; you can redirect them at any point.
 
 **I passed `#2` and it started on the wrong task.**
 

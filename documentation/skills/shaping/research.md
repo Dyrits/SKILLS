@@ -24,7 +24,7 @@ The distinction is between **facts and agreements**. Research captures what a so
 
 ## Delegated legwork
 
-The defining move is that the reading runs as a **background agent**. You keep working; it goes off, follows each claim to its primary source, writes one Markdown file, and reports back. Research is legwork you delegate, not thinking you outsource: you get a document to grill, plan, or design against, and you still make the call.
+When there is other work to continue, the reading runs as a **background agent**; with nothing else to do, the agent researches in the main session. In the background case you keep working; it goes off, follows each claim to its primary source, writes one Markdown file, and reports back. Research is legwork you delegate, not thinking you outsource: you get a document to grill, plan, or design against, and you still make the call.
 
 The skill tells an agent that is already a subagent to do the research itself, so the background agent should not spawn another. The guard is an instruction, not a structural limit; the history is under the common questions.
 

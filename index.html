@@ -1465,7 +1465,7 @@ const DATA = {
    "argumentHint": "",
    "bucket": "workflow",
    "calls": [],
-   "description": "Review and refactor changes since a fixed point against repository standards and the originating behavior agreement. Runs independent Standards and Specifications reviews, applies supported refactors, and reuses the reviewers to verify them. Use for the refactor phase after red/green implementation, or when the user asks to review a branch, pull request, or work in progress against its behavior agreement and refactor it.",
+   "description": "Review and refactor changes since a fixed point against repository standards and the originating behavior agreement. Runs one fresh-context review on two axes, Standards and Specifications, applies supported refactors, and reuses the reviewer to verify them. Use for the refactor phase after red/green implementation, or when the user asks to review a branch, pull request, or work in progress against its behavior agreement and refactor it.",
    "fits": [
     "This is the review step after implement or divide-and-conquer, and also a standalone review. test-first handles missing behavior through red/green."
    ],
@@ -1489,10 +1489,10 @@ const DATA = {
    "requires": [],
    "skillUrl": "https://github.com/Dyrits/SKILLS/blob/main/skills/workflow/review-and-refactor/SKILL.md",
    "summary": [
-    "review-and-refactor reviews one frozen starting diff on two independent tracks, Standards and Specifications. The coordinator checks cited evidence before applying supported refactors, then asks the same reviewers to verify the result. Missing behavior returns to implementation rather than being disguised as a refactor.",
+    "review-and-refactor has one fresh-context reviewer check a frozen starting diff on two tracks, Standards and Specifications. The coordinator checks cited evidence before applying supported refactors, then asks the same reviewer to verify the result. Missing behavior returns to implementation rather than being disguised as a refactor.",
     "The Specifications track checks the originating behavior agreement. That can be a task, shared specifications and requirements, or an explicit user-approved living batch in working state. It does not require a standalone specification."
    ],
-   "tagline": "Review Standards and Specifications independently, apply supported refactors, and verify them."
+   "tagline": "Review Standards and Specifications, apply supported refactors, and verify them."
   },
   "setup": {
    "argumentHint": "",
