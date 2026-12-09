@@ -1,11 +1,11 @@
 # Review and refactor procedure
 
-Two independent axes inspect the same starting diff, then the accepted refactors are applied and verified:
+One fresh-context reviewer inspects the starting diff on two axes, then the accepted refactors are applied and verified:
 
 - **Standards**: does the code conform to the repository's documented coding standards, and which baseline smells justify a refactor?
 - **Specifications**: does the code faithfully implement the originating behavior agreement, and does the refactor preserve its requirements?
 
-Reviewers gather evidence and propose concrete changes. The coordinating agent (you) checks their evidence and performs the edits, then asks the same reviewers to verify the result using their existing context.
+The reviewer gathers evidence and proposes concrete changes. The coordinating agent (you) checks its evidence and performs the edits, then asks the same reviewer to verify the result using its existing context.
 
 ## Contents
 
@@ -14,7 +14,7 @@ Reviewers gather evidence and propose concrete changes. The coordinating agent (
 - 3. Find the standards sources
 - 4. Review both axes
 - 5. Apply supported refactors
-- 6. Verify with the same reviewers
+- 6. Verify with the same reviewer
 - 7. Record the result
 
 ## 1. Capture the starting state
@@ -27,7 +27,7 @@ Capture the starting diff before any refactor:
 - For work in progress, `git diff <merge-base>`, which includes staged and unstaged changes to tracked files.
 - Untracked files that belong to the work, as separate new-file patches or snapshots, without staging them. Record which paths are included.
 
-Restrict every captured diff to the shipped paths. Save the starting patch, the starting contents of reviewed files, the commit list (`git log <fixed-point>..<starting-HEAD> --oneline`), and the scope outside the repository (under `$TMPDIR`) for both reviewers. A bad reference ends the run before dispatch.
+Restrict every captured diff to the shipped paths. Save the starting patch, the starting contents of reviewed files, the commit list (`git log <fixed-point>..<starting-HEAD> --oneline`), and the scope outside the repository (under `$TMPDIR`) for the reviewer. A bad reference ends the run before dispatch.
 
 ## 2. Find the originating behavior agreement
 
@@ -63,9 +63,11 @@ Each smell reads *what it is* → *how to fix*:
 
 ## 4. Review both axes
 
-Dispatch a Standards subagent and a Specifications subagent with fresh contexts. Each gets the working directory, the captured starting patch and scope, the resolved references, and the commit list. Wait for both reports before editing, and keep their agent identifiers for step 6. Without a way to dispatch subagents, run the two axes yourself as separate passes, Standards first, each from the captured artifacts alone, and write each pass's findings down before starting the next.
+Under consent to a Standards-only review, the Standards axis is the only enabled axis: wherever this step and step 6 say both axes or each axis, apply the Standards axis alone, and leave out the Specifications brief, its pass, and its verification.
 
-Both briefs require stable finding identifiers, file and hunk references, supporting evidence, a concrete proposed change, and the expected effect on behavior. Tell each reviewer: "Perform your assigned axis directly, without editing files or spawning further agents." Keep each report to findings and evidence, with no preamble and no dropped findings.
+Dispatch one reviewer subagent with a fresh context. It gets the working directory, the captured starting patch and scope, the resolved references, the commit list, and both axis briefs below, and reads other files outside the shipped paths from the starting `HEAD` (`git show <starting-HEAD>:<path>`), since unrelated local edits do not ship. The standards sources named in step 3 are the exception: it reads them where step 3 found them, since a conventions file may be untracked or ignored. Wait for its report before editing, and keep its agent identifier for step 6. Without a way to dispatch subagents, run the two axes yourself as separate passes, Standards first, each from the captured artifacts, reading related source files from the starting `HEAD` where a finding depends on code outside the shipped paths; the Standards pass also reads the standards sources named in step 3, where step 3 found them. Write each pass's findings down before starting the next, and edit nothing until both passes are written.
+
+Findings on both axes require stable finding identifiers, file and hunk references, supporting evidence, a concrete proposed change, and the expected effect on behavior. Tell the reviewer: "Perform both axes directly, without editing files or spawning further agents." Keep the report to findings and evidence, one section per axis, with no preamble and no dropped findings.
 
 The **Standards** brief includes the standards-source paths and the full smell baseline. Ask for every documented violation, citing its source file and rule, and each plausible baseline smell, naming it and quoting the hunk. Separate documented violations from judgement calls, honor repository overrides, and skip rules tooling already enforces. For a smell, explain the concrete benefit of the refactor; the label alone is not evidence.
 
@@ -81,9 +83,9 @@ A Specifications finding that needs a behavior change is an implementation gap, 
 
 Done when every finding has a disposition and every accepted refactor is applied or has a concrete reason it remains open. Leave the refactors uncommitted.
 
-## 6. Verify with the same reviewers
+## 6. Verify with the same reviewer
 
-Capture the patch from the starting state to the final state, including new files, and the complete final diff against the merge-base. Send these with the finding dispositions and check results back to the original reviewers, reusing their contexts instead of dispatching a new review. Each reviewer marks its findings resolved or open with evidence and inspects for regressions the refactor introduced. The Standards reviewer checks the applied refactors; the Specifications reviewer checks that required behavior and interfaces remain intact.
+Capture the patch from the starting state to the final state, including new files, and the complete final diff against the merge-base. Send these with the finding dispositions and check results back to the original reviewer, reusing its context instead of dispatching a new review (without a reviewer subagent, run the same check on each axis yourself from these artifacts). The reviewer marks its findings resolved or open with evidence and inspects for regressions the refactor introduced. On the Standards axis it checks the applied refactors; on the Specifications axis it checks that required behavior and interfaces remain intact.
 
 Run the checks the repository requires for the change. After a formatting or lint auto-fix, rerun only lint or typechecking unless a behavioral change needs tests. A concrete regression gets corrected and the affected change rechecked. Stop when the accepted refactors are verified or a specific blocker remains; further subjective smell suggestions go in the report and start no new review loop.
 

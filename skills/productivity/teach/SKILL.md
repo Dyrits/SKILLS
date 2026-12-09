@@ -35,7 +35,7 @@ Some topics may require more skills than knowledge. Learning more about theoreti
 
 ### Fluency vs Storage Strength
 
-You should be careful to split between two types of learning:
+Distinguish two types of learning:
 
 - **Fluency strength**: in-the-moment retrieval of knowledge
 - **Storage strength**: long-term retention of knowledge

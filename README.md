@@ -142,7 +142,7 @@ The manifest is the source of truth for this list; it holds every skill in the r
 - [implement](./skills/workflow/implement/SKILL.md): Build authorized work, validate it, review it, and maintain project documents.
 - [divide-and-conquer](./skills/workflow/divide-and-conquer/SKILL.md): Route each task to the least expensive capable agent, build a task graph in parallel on one integration branch, then review once.
 - [test-first](./skills/workflow/test-first/SKILL.md): Establish behavior through red/green, one vertical slice at a time.
-- [review-and-refactor](./skills/workflow/review-and-refactor/SKILL.md): Independently review Standards and Specifications, refactor, and verify.
+- [review-and-refactor](./skills/workflow/review-and-refactor/SKILL.md): Review Standards and Specifications, refactor, and verify.
 - [verify](./skills/workflow/verify/SKILL.md): Prove the work behaves as intended by any available means, each check shown able to fail, in a reproducible proof.
 - [iterate](./skills/workflow/iterate/SKILL.md): Develop the living application just in time, maintaining backlog, working state, and root changelog.
 - [address-feedback](./skills/workflow/address-feedback/SKILL.md): Assess review feedback from any source, implement approved changes, and deliver approved replies.

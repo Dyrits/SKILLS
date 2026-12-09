@@ -2,7 +2,7 @@ Derived from upstream `code-review`, verified at revision `d81f3a1`, now `review
 
 ## What it does
 
-`review-and-refactor` reviews one frozen starting diff on two independent tracks, Standards and Specifications. The coordinator checks cited evidence before applying supported refactors, then asks the same reviewers to verify the result. Missing behavior returns to implementation rather than being disguised as a refactor.
+`review-and-refactor` has one fresh-context reviewer check a frozen starting diff on two tracks, Standards and Specifications. The coordinator checks cited evidence before applying supported refactors, then asks the same reviewer to verify the result. Missing behavior returns to implementation rather than being disguised as a refactor.
 
 The Specifications track checks the originating behavior agreement. That can be a task, shared specifications and requirements, or an explicit user-approved living batch in working state. It does not require a standalone specification.
 
